@@ -1,0 +1,82 @@
+<div class="about-me-container">
+  <div class="header">
+    <button class="back-btn" (click)="goBack()">← Back to Dashboard</button>
+    <h1>About Me Management</h1>
+  </div>
+
+  <div class="content">
+    <div class="form-section">
+      <h2>{{ hasExistingData ? 'Edit About Me' : 'Add About Me' }}</h2>
+      
+      <div *ngIf="hasExistingData" class="existing-data-info">
+        <p class="info-message">✅ About me data found. You can edit the existing content below.</p>
+      </div>
+
+      <div *ngIf="!hasExistingData" class="no-data-info">
+        <p class="info-message">📝 No about me data found. Add your first about me entry below.</p>
+      </div>
+
+      <form (ngSubmit)="onSubmit()" #aboutMeForm="ngForm">
+        <div class="form-group">
+          <label for="image">Profile Image {{ !hasExistingData ? '*' : '' }}</label>
+          <input 
+            type="file" 
+            id="image" 
+            name="image" 
+            (change)="onFileSelected($event)" 
+            accept="image/*"
+            [required]="!hasExistingData"
+          >
+          <div *ngIf="imagePreview" class="image-preview">
+            <img [src]="imagePreview" alt="Preview" class="preview-img">
+            <button type="button" (click)="removeImage()" class="remove-img-btn">Remove</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="info">Information *</label>
+          <textarea 
+            id="info" 
+            name="info" 
+            [(ngModel)]="currentAboutMe.info" 
+            required 
+            placeholder="Enter your information"
+            rows="6"
+          ></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button 
+            type="submit" 
+            [disabled]="!aboutMeForm.form.valid"
+            class="submit-btn"
+          >
+            {{ isEditing ? 'Update About Me' : 'Add About Me' }}
+          </button>
+          
+          <button 
+            type="button" 
+            (click)="resetForm()" 
+            class="reset-btn"
+            *ngIf="hasExistingData"
+          >
+            Reset to Original
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="preview-section" *ngIf="hasExistingData">
+      <h2>Current About Me Preview</h2>
+      <div class="preview-card">
+        <div class="image-container">
+          <img [src]="currentAboutMe.image" alt="Profile" class="profile-img">
+        </div>
+        <div class="text-content">
+          <p class="info">{{ currentAboutMe.info }}</p>
+          <p class="date">Last updated: {{ currentAboutMe.createdAt | date:'medium' }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

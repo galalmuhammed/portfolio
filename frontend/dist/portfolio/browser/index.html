@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <title>Angular Standalone App</title>
+    <script src="https://unpkg.com/core-js-bundle/minified.js"></script>
+    <script src="https://unpkg.com/zone.js"></script>
+    <script src="https://unpkg.com/reflect-metadata"></script>
+    <script src="https://unpkg.com/systemjs/dist/system.js"></script>
+
+    <!-- Angular bundles -->
+    <script src="https://unpkg.com/@angular/core/bundles/core.umd.js"></script>
+    <script src="https://unpkg.com/@angular/common/bundles/common.umd.js"></script>
+    <script src="https://unpkg.com/@angular/compiler/bundles/compiler.umd.js"></script>
+    <script src="https://unpkg.com/@angular/platform-browser/bundles/platform-browser.umd.js"></script>
+    <script src="https://unpkg.com/@angular/platform-browser-dynamic/bundles/platform-browser-dynamic.umd.js"></script>
+  <link rel="stylesheet" href="styles.css"></head>
+  <body>
+    <app-root>Loading...</app-root>
+
+    <script>
+      System.config({
+        transpiler: "ts",
+        typescriptOptions: {
+          emitDecoratorMetadata: true,
+          experimentalDecorators: true,
+        },
+        packages: {
+          app: {
+            defaultExtension: "ts",
+          },
+        },
+        map: {
+          app: "./app",
+        },
+      });
+
+      System.import("app/main.ts").catch(console.error.bind(console));
+    </script>
+  <script src="polyfills.js" type="module"></script><script src="main.js" type="module"></script></body>
+</html>

@@ -1,0 +1,26 @@
+const mongoose = require("mongoose");
+
+const contactSchema = new mongoose.Schema({
+  name: {
+    type: String,
+    required: [true, "Name is required"]
+  },
+  email: {
+    type: String,
+    required: [true, "Email is required"]
+  },
+  message: {
+    type: String,
+    required: [true, "Message is required"]
+  },
+  createdAt: {
+    type: Date,
+    default: Date.now
+  },
+  isDeleted: {
+    type: Boolean,
+    default: false
+  }
+});
+
+module.exports = mongoose.model("Contacts", contactSchema);

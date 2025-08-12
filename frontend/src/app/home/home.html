@@ -1,0 +1,14 @@
+<section id="home" class="home">
+  <div class="container">
+    <div class="home-content">
+      <h1>{{ name }}</h1>
+      <p class="tagline">{{ title }}</p>
+      <p class="description">
+        {{ tagline }}
+      </p>
+      <a href="#projects" class="cta-button">View Projects</a>
+    </div>
+  </div>
+</section>
+
+<p *ngIf="error" style="color: red">Failed to load landing data.</p>

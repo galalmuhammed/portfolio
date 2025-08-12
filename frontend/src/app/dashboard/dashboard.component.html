@@ -1,0 +1,40 @@
+<div>
+  <div class="dashboard-container">
+    <header class="dashboard-header">
+      <button class="back-btn" (click)="goBack()">← Back to Home</button>
+      <br>
+      <br><b></b>
+      <h2>Portfolio Dashboard</h2>
+      <p>Manage your portfolio content</p>
+    </header>
+
+    <div class="dashboard-grid">
+      <div class="dashboard-card" (click)="navigateTo('landing')">
+        <div class="card-icon">🏠</div>
+        <h3>Landing Page</h3>
+        <p>Manage your name, title, and tagline</p>
+      </div>
+
+      <div class="dashboard-card" (click)="navigateTo('about-me')">
+        <div class="card-icon">👤</div>
+        <h3>About Me</h3>
+        <p>Update your profile image and information</p>
+      </div>
+
+      <div class="dashboard-card" (click)="navigateTo('education')">
+        <div class="card-icon">🎓</div>
+        <h3>Education</h3>
+        <p>Manage your educational background</p>
+      </div>
+
+      <div class="dashboard-card" (click)="navigateTo('projects')">
+        <div class="card-icon">💻</div>
+        <h3>Projects</h3>
+        <p>Add and edit your portfolio projects</p>
+      </div>
+    </div>
+    <footer class="dashboard-footer">
+      <p>&copy; 2024 Portfolio Dashboard</p>
+    </footer>
+  </div>
+</div>

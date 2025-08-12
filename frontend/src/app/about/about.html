@@ -1,0 +1,21 @@
+<section id="about" class="about">
+  <div class="container">
+    <div class="section-header">
+      <h2>About Me</h2>
+    </div>
+    <div class="about-content">
+      <div class="about">
+        <img class="personal-img"
+          *ngIf="aboutData.image"
+          [src]="getImageUrl()"
+          alt="Profile Photo"
+        />
+      </div>
+      <div class="about-text">
+        <p>
+          {{ aboutData.info }}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

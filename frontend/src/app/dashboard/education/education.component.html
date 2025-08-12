@@ -1,0 +1,132 @@
+<div class="education-container">
+  <div class="header">
+    <button class="back-btn" (click)="goBack()">← Back to Dashboard</button>
+    <h1>Education Management</h1>
+  </div>
+
+  <div class="content">
+    <div class="form-section">
+      <h2>{{ isEditing ? 'Edit Education' : 'Add New Education' }}</h2>
+      <form (ngSubmit)="onSubmit()" #educationForm="ngForm">
+        <div class="form-group">
+          <label for="universityName">University Name *</label>
+          <input 
+            type="text" 
+            id="universityName" 
+            name="universityName" 
+            [(ngModel)]="currentEducation.universityName" 
+            required 
+            placeholder="Enter university name"
+          >
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="startingYear">Starting Year *</label>
+            <input 
+              type="number" 
+              id="startingYear" 
+              name="startingYear" 
+              [(ngModel)]="currentEducation.startingYear" 
+              required 
+              min="1950" 
+              max="2030"
+              placeholder="e.g., 2020"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="endingYear">Ending Year *</label>
+            <input 
+              type="number" 
+              id="endingYear" 
+              name="endingYear" 
+              [(ngModel)]="currentEducation.endingYear" 
+              required 
+              min="1950" 
+              max="2030"
+              placeholder="e.g., 2024"
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="major">Major *</label>
+          <input 
+            type="text" 
+            id="major" 
+            name="major" 
+            [(ngModel)]="currentEducation.major" 
+            required 
+            placeholder="Enter your major"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="studying">Field of Study *</label>
+          <input 
+            type="text" 
+            id="studying" 
+            name="studying" 
+            [(ngModel)]="currentEducation.studying" 
+            required 
+            placeholder="Enter field of study"
+          >
+        </div>
+
+        <div class="form-actions">
+          <button 
+            type="submit" 
+            [disabled]="!educationForm.form.valid"
+            class="submit-btn"
+          >
+            {{ isEditing ? 'Update' : 'Add' }}
+          </button>
+          
+          <button 
+            type="button" 
+            (click)="resetForm()" 
+            class="reset-btn"
+          >
+            Reset
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="data-section">
+      <h2>Current Education Entries</h2>
+      
+      <div *ngIf="educationList.length === 0" class="no-data">
+        No education entries found. Add your first entry above.
+      </div>
+
+      <div *ngIf="educationList.length > 0" class="education-grid">
+        <div *ngFor="let education of educationList" class="education-card">
+          <div class="education-content">
+            <h3>{{ education.universityName }}</h3>
+            <p class="years">{{ education.startingYear }} - {{ education.endingYear }}</p>
+            <p class="major">{{ education.major }}</p>
+            <p class="studying">{{ education.studying }}</p>
+            <p class="date">Created: {{ education.createdAt | date:'medium' }}</p>
+          </div>
+          
+          <div class="education-actions">
+            <button 
+              (click)="editEducation(education)" 
+              class="edit-btn"
+            >
+              Edit
+            </button>
+            <button 
+              (click)="deleteEducation(education._id!)" 
+              class="delete-btn"
+            >
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

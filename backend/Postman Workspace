@@ -1,0 +1,571 @@
+{
+	"info": {
+		"_postman_id": "32d9e15a-b293-4564-a2d1-9cb6cd87749d",
+		"name": "Portfolio",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47149001",
+		"_collection_link": "https://galalmuhammed-4894235.postman.co/workspace/Galal-Muhammed's-Workspace~1885f05f-9063-410a-8aa7-db2d174d6a2c/collection/47149001-32d9e15a-b293-4564-a2d1-9cb6cd87749d?action=share&source=collection_link&creator=47149001"
+	},
+	"item": [
+		{
+			"name": "Landing",
+			"item": [
+				{
+					"name": "Get Landing",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Galal Mohamed\",\r\n  \"title\": \"Full Stack Developer\",\r\n  \"tagline\": \"Building modern web apps with passion\"\r\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8000/portfolio/landing/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"portfolio",
+								"landing",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Landing",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/portfolio/landing/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"portfolio",
+								"landing",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Landing",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Galal Galal Mohamed\",\r\n  \"title\": \"Full Stack 2 111111 Developer\",\r\n  \"tagline\": \"Building 2 modern web apps with passion\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/portfolio/landing/update/6898eb32433a5ba09e84f400",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"portfolio",
+								"landing",
+								"update",
+								"6898eb32433a5ba09e84f400"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Landing",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/portfolio/landing/delete/6898e7f944e565ac29c9c54a",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"portfolio",
+								"landing",
+								"delete",
+								"6898e7f944e565ac29c9c54a"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "About me",
+			"item": [
+				{
+					"name": "Get About me",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/portfolio/aboutme/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"portfolio",
+								"aboutme",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add About me",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"image\": \"https://example.com/my-image.jpg\",\r\n  \"info\": \"I'm a self-taught developer learning full-stack development...\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/portfolio/aboutme/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"portfolio",
+								"aboutme",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update About me",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"image\": \"https://example.com/my-image.jpg\",\r\n  \"info\": \"dddddddddddddddddI'm a self-taught developer learning full-stack development...\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/portfolio/aboutme/update/689904f39cfe17ccdfe6bb36",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"portfolio",
+								"aboutme",
+								"update",
+								"689904f39cfe17ccdfe6bb36"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete About me",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/portfolio/aboutme/delete/6898fc40aaf2ba9d35984ae2",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"portfolio",
+								"aboutme",
+								"delete",
+								"6898fc40aaf2ba9d35984ae2"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Education",
+			"item": [
+				{
+					"name": "Get Education",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/portfolio/education/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"portfolio",
+								"education",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Education",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"universityName\": \"Ain-Shams\", \"startingYear\": 2020, \"endingYear\": 2024, \"major\": \"Arts\", \"studying\": \"English\"}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/portfolio/education/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"portfolio",
+								"education",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Education",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"universityName\": \"Ain-Shams999\"}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/portfolio/education/update/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"portfolio",
+								"education",
+								"update",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Education",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/portfolio/education/delete/",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"portfolio",
+								"education",
+								"delete",
+								""
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Projects",
+			"item": [
+				{
+					"name": "Read Project",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/portfolio/projects/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"portfolio",
+								"projects",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Project",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"projectImage\": \"Test.png\", \"projectTitle\": \"Test Project\", \"projectDescription\": \"This is a test description\", \"technology\": [\"test1\", \"test 2\", \"test 3\"]}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/portfolio/projects/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"portfolio",
+								"projects",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Project",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"projectImage\": \"Test the2222updddate.png\"}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/portfolio/projects/update/68991e9c9dcfa4d11ac49d03",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"portfolio",
+								"projects",
+								"update",
+								"68991e9c9dcfa4d11ac49d03"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Project",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/portfolio/projects/delete/68991b4bd1db6a8c9ec0c267",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"portfolio",
+								"projects",
+								"delete",
+								"68991b4bd1db6a8c9ec0c267"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "New Folder",
+			"item": [
+				{
+					"name": "Read Contact",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/portfolio/contact/get",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"portfolio",
+								"contact",
+								"get"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add Contact",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"contactThrow\": \"Facebook\", \"email\": \"gel0o.m0o@gmail.com\"}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/portfolio/contact/add",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"portfolio",
+								"contact",
+								"add"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Contact",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\"email\": \"gel0o.m0o0@gmail.com\"}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:8000/portfolio/contact/update/6899267dd7729194f9b9ff96",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"portfolio",
+								"contact",
+								"update",
+								"6899267dd7729194f9b9ff96"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Contact",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8000/portfolio/contact/delete",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "8000",
+							"path": [
+								"portfolio",
+								"contact",
+								"delete"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

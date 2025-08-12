@@ -1,0 +1,35 @@
+<section id="projects" class="projects">
+  <div class="container">
+    <div class="section-header">
+      <h2>My Projects</h2>
+    </div>
+
+    <div *ngIf="!error; else errorTemplate" class="projects-grid">
+      <div *ngFor="let project of projects" class="project-card">
+        <div class="project-image">
+          {{ project.projectImage }}
+        </div>
+        <div class="project-content">
+          <h3>{{ project.projectTitle }}</h3>
+          <p>{{ project.projectDescription }}</p>
+          <div class="tech-stack">
+            <span
+              class="tech-tag"
+              *ngFor="let tech of project.technology | keyvalue"
+            >
+              {{ tech.value }}
+            </span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link">View Live</a>
+            <a href="#" class="project-link">View Code</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #errorTemplate>
+      <p>Failed to load projects.</p>
+    </ng-template>
+  </div>
+</section>

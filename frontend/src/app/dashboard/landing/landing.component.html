@@ -1,0 +1,87 @@
+<div class="landing-container">
+  <div class="header">
+    <button class="back-btn" (click)="goBack()">← Back to Dashboard</button>
+    <h1>Landing Page Management</h1>
+  </div>
+
+  <div class="content">
+    <div class="form-section">
+      <h2>{{ hasExistingData ? 'Edit Landing Page' : 'Add Landing Page' }}</h2>
+      
+      <div *ngIf="hasExistingData" class="existing-data-info">
+        <p class="info-message">✅ Landing page data found. You can edit the existing content below.</p>
+      </div>
+
+      <div *ngIf="!hasExistingData" class="no-data-info">
+        <p class="info-message">📝 No landing page data found. Add your first landing page below.</p>
+      </div>
+
+      <form (ngSubmit)="onSubmit()" #landingForm="ngForm">
+        <div class="form-group">
+          <label for="name">Name *</label>
+          <input 
+            type="text" 
+            id="name" 
+            name="name" 
+            [(ngModel)]="currentLanding.name" 
+            required 
+            placeholder="Enter your name"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="title">Title *</label>
+          <input 
+            type="text" 
+            id="title" 
+            name="title" 
+            [(ngModel)]="currentLanding.title" 
+            required 
+            placeholder="Enter your title"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="tagline">Tagline *</label>
+          <textarea 
+            id="tagline" 
+            name="tagline" 
+            [(ngModel)]="currentLanding.tagline" 
+            required 
+            placeholder="Enter your tagline"
+            rows="3"
+          ></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button 
+            type="submit" 
+            [disabled]="!landingForm.form.valid"
+            class="submit-btn"
+          >
+            {{ isEditing ? 'Update Landing' : 'Add Landing' }}
+          </button>
+          
+          <button 
+            type="button" 
+            (click)="resetForm()" 
+            class="reset-btn"
+            *ngIf="hasExistingData"
+          >
+            Reset to Original
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="preview-section" *ngIf="hasExistingData">
+      <h2>Current Landing Page Preview</h2>
+      <div class="preview-card">
+        <h3>{{ currentLanding.name }}</h3>
+        <p class="title">{{ currentLanding.title }}</p>
+        <p class="tagline">{{ currentLanding.tagline }}</p>
+        <p class="date">Last updated: {{ currentLanding.createdAt | date:'medium' }}</p>
+      </div>
+    </div>
+  </div>
+</div>

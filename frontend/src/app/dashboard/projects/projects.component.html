@@ -1,0 +1,134 @@
+<div class="projects-container">
+  <div class="header">
+    <button class="back-btn" (click)="goBack()">← Back to Dashboard</button>
+    <h1>Projects Management</h1>
+  </div>
+
+  <div class="content">
+    <div class="form-section">
+      <h2>{{ isEditing ? 'Edit Project' : 'Add New Project' }}</h2>
+      <form (ngSubmit)="onSubmit()" #projectForm="ngForm">
+        <div class="form-group">
+          <label for="projectImage">Project Image *</label>
+          <input 
+            type="file" 
+            id="projectImage" 
+            name="projectImage" 
+            (change)="onFileSelected($event)" 
+            accept="image/*"
+            [required]="!isEditing"
+          >
+          <div *ngIf="imagePreview" class="image-preview">
+            <img [src]="imagePreview" alt="Preview" class="preview-img">
+            <button type="button" (click)="removeImage()" class="remove-img-btn">Remove</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="projectTitle">Project Title *</label>
+          <input 
+            type="text" 
+            id="projectTitle" 
+            name="projectTitle" 
+            [(ngModel)]="currentProject.projectTitle" 
+            required 
+            placeholder="Enter project title"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="projectDescription">Project Description *</label>
+          <textarea 
+            id="projectDescription" 
+            name="projectDescription" 
+            [(ngModel)]="currentProject.projectDescription" 
+            required 
+            placeholder="Enter project description"
+            rows="4"
+          ></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Technologies *</label>
+          <div class="technology-input">
+            <input 
+              type="text" 
+              [(ngModel)]="newTechnology" 
+              placeholder="Add technology (e.g., React, Node.js)"
+              (keyup.enter)="addTechnology()"
+            >
+            <button type="button" (click)="addTechnology()" class="add-tech-btn">Add</button>
+          </div>
+          
+          <div *ngIf="technologies.length > 0" class="technologies-list">
+            <div *ngFor="let tech of technologies" class="tech-tag">
+              {{ tech }}
+              <button type="button" (click)="removeTechnology(tech)" class="remove-tech-btn">×</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button 
+            type="submit" 
+            [disabled]="!projectForm.form.valid || technologies.length === 0"
+            class="submit-btn"
+          >
+            {{ isEditing ? 'Update' : 'Add' }}
+          </button>
+          
+          <button 
+            type="button" 
+            (click)="resetForm()" 
+            class="reset-btn"
+          >
+            Reset
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="data-section">
+      <h2>Current Projects</h2>
+      
+      <div *ngIf="projectsList.length === 0" class="no-data">
+        No projects found. Add your first project above.
+      </div>
+
+      <div *ngIf="projectsList.length > 0" class="projects-grid">
+        <div *ngFor="let project of projectsList" class="project-card">
+          <div class="project-content">
+            <div class="image-container">
+              <img [src]="project.projectImage" alt="Project" class="project-img">
+            </div>
+            <div class="text-content">
+              <h3>{{ project.projectTitle }}</h3>
+              <p class="description">{{ project.projectDescription }}</p>
+              <div class="technologies">
+                <span *ngFor="let tech of getTechnologiesArray(project.technology)" class="tech-tag-display">
+                  {{ tech }}
+                </span>
+              </div>
+              <p class="date">Created: {{ project.createdAt | date:'medium' }}</p>
+            </div>
+          </div>
+          
+          <div class="project-actions">
+            <button 
+              (click)="editProject(project)" 
+              class="edit-btn"
+            >
+              Edit
+            </button>
+            <button 
+              (click)="deleteProject(project._id!)" 
+              class="delete-btn"
+            >
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
